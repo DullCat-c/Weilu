@@ -1,0 +1,60 @@
+name: 发布 Windows 游戏
+on:
+  push:
+    branches: [downloads]
+permissions:
+  contents: write
+concurrency:
+  group: weilu-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    if: github.repository == 'DullCat-c/Weilu'
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - name: 校验发布文件和签名
+        id: verify
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ ! -f update.json ]]; then exit 0; fi
+          cat windows/part-* > Weilu-Win64.zip
+          sha256sum -c SHA256SUMS.txt
+          node <<'NODE'
+          const fs = require('node:fs'), crypto = require('node:crypto')
+          const m = require('./update.json'), zip=fs.readFileSync('Weilu-Win64.zip')
+          const pub = fs.readFileSync('release.pub.xml','utf8')
+          const key = crypto.createPublicKey({format:'jwk',key:{kty:'RSA', n:Buffer.from(pub.match(/<Modulus>([^<]+)/)[1],'base64').toString('base64url'), e:'AQAB'}})
+          if(!/^\d+\.\d+\.\d+$/.test(m.version) || !/^[a-f0-9]{40}$/.test(m.source))throw Error('invalid version or source')
+          const signed = ['DullCat-c/Weilu', m.version, 'Weilu-Win64.zip', m.bytes, m.sha256, ''].join('\n')
+          if (m.sha256!==crypto.createHash('sha256').update(zip).digest('hex') || m.bytes!==zip.length || !crypto.verify('sha256',Buffer.from(signed),key,Buffer.from(m.signature,'base64')))throw Error('release verification failed')
+          fs.appendFileSync(process.env.GITHUB_OUTPUT,'tag=v'+m.version+'\nsource='+m.source+'\n')
+          NODE
+      - name: 核对源码提交并发布
+        if: steps.verify.outputs.tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.verify.outputs.tag }}
+          SOURCE: ${{ steps.verify.outputs.source }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git fetch --no-tags origin refs/heads/main:refs/remotes/origin/main
+          if [[ -f source.pack ]]; then
+            # The portable ZIP already includes these Git objects. Reuse them to
+            # avoid uploading a second copy of the forests and the Node runtime.
+            unzip -q Weilu-Win64.zip 'Weilu/伪鹿_Data/StreamingAssets/*'
+            find Weilu/伪鹿_Data/StreamingAssets -type f -print0 | xargs -0 git hash-object -w --no-filters > /dev/null
+            git unpack-objects -q < source.pack
+          fi
+          test "$(git cat-file -t "$SOURCE")" = commit
+          git merge-base --is-ancestor origin/main "$SOURCE"
+          git fsck --connectivity-only --no-dangling "$SOURCE"
+          test "v$(git show "$SOURCE:VERSION" | tr -d '\r\n')" = "$TAG"
+          git show "$SOURCE:Tools/release.pub.xml" | cmp - release.pub.xml
+          git push origin "$SOURCE:refs/heads/main"
+          gh release create "$TAG" Weilu-Win64.zip update.json SHA256SUMS.txt --target "$SOURCE" --title "伪鹿 $TAG · Windows 64 位" --notes-file notes.md --latest
