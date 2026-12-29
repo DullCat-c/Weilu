@@ -1,0 +1,10 @@
+# Preserve imported source, binary assets and release hashes on every platform.
+* -text
+*.cs diff=csharp
+*.png binary
+*.bin binary
+*.exe binary
+*.rig binary
+*.form binary
+*.wav binary
+*.glb binary

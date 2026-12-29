@@ -1,0 +1,17 @@
+/Library/
+/Temp/
+/Obj/
+/Logs/
+/UserSettings/
+/Build.log
+/.vs/
+*.csproj
+*.sln
+*.log
+*.pfx
+*.p12
+*.key
+*.private.xml
+.env
+.env.*
+/.idea/

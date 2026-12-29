@@ -1,0 +1,6 @@
+{
+  "name":"wildveil-art",
+  "private":true,
+  "scripts":{"convert":"node import.cjs && node sculpt.cjs && node foliage.cjs"},
+  "dependencies":{"three":"0.180.0"}
+}

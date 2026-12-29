@@ -1,0 +1,48 @@
+伪鹿 False Stag 2.8.0 • Third-party art and sound
+
+CC0 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Quaternius — models and skeletal animation via Poly Pizza
+Stag • https://poly.pizza/m/tQdzbZ1Cmw
+Hooded Adventurer • https://poly.pizza/m/y9KWOVG21R
+Zombie • https://poly.pizza/m/VlXjG0N8Eg
+Version 2.3 uses the skeletons, binding reference and resampled animation tracks. New visible skins, antlers, clothing, claws and skeletal anatomy are built from cross sections by Tools/Art/sculpt.cjs. The original surfaces are retained in the motion data for development.
+
+Poly Haven — https://polyhaven.com/license
+Fern 02 • https://polyhaven.com/a/fern_02
+Tree Stump 01 • https://polyhaven.com/a/tree_stump_01
+Pine Sapling Medium • https://polyhaven.com/a/pine_sapling_medium
+Forest Ground 01 • https://polyhaven.com/a/forrest_ground_01
+Fern meshes and masks, simplified stump, pine twig textures on custom branch cards, forest floor diffuse and normal data.
+
+Pine Bark • https://polyhaven.com/a/pine_bark
+Mossy Rock • https://polyhaven.com/a/mossy_rock
+Forest Floor • https://polyhaven.com/a/forest_floor
+Brown Leather • https://polyhaven.com/a/brown_leather
+Diffuse and normal maps for trunk, stone, forest soil and clothing surfaces.
+
+Freesound — field recordings
+Magnesus • Forest birds - ambient seamless loop
+https://freesound.org/people/Magnesus/sounds/723913/
+OwlStorm / Ashe Kirk • Night Crickets Ambience on Rural Property
+https://freesound.org/people/OwlStorm/sounds/320145/
+Anthousai • apple - bite 01.wav
+https://freesound.org/people/Anthousai/sounds/398756/
+RoofDog • Apple Biting and Chewing.wav
+https://freesound.org/people/RoofDog/sounds/79243/
+The two fruit recordings were trimmed, mixed and converted to mono for bite.wav. All four field recordings above are CC0.
+
+Trail audio • Freesound, CC0
+Joao_Janz • Footsteps_Grass+Dirt_1
+https://freesound.org/people/Joao_Janz/sounds/571933/
+Juno24 • Footsteps forest
+https://freesound.org/people/Juno24/sounds/474113/
+xkeril • Footsteps on snow (clean)
+https://freesound.org/people/xkeril/sounds/611277/
+Alex_hears_things • Footsteps on soft dry leaves.wav
+https://freesound.org/people/Alex_hears_things/sounds/636836/
+Selected heel impacts and ground textures were edited, mixed and normalized into 24 steps in trail.wav. The final second contains a synthesized jet effect.
+
+Additional artwork for 伪鹿
+The original menu illustration (weilu.png), guard hair texture (Coat.png) and spruce branch cutout (Spruce.png) were generated with OpenAI image generation for this game. The CC0 source list above applies to the third-party assets only.

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,height=device-height,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>伪鹿 · FALSE STAG</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="world" hidden></canvas>
+<div id="cover"></div><div id="motes"></div>
+<header>
+ <div id="brand"><svg viewBox="0 0 60 54" width="49" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"><path id="antler" d="M26 28 19 20 9 16 5 6 M19 20 15 10 16 2 M15 10 9 3 M26 28 23 16 M23 32 12 27 16 33 23 35"/><use href="#antler" transform="translate(60 0) scale(-1 1)"/><path d="M22 35 27 46 30 49 33 46 38 35 M30 24 27 31 30 35 33 31Z"/></svg><span>FALSE STAG</span></div>
+ <nav><button id="help" title="玩法指南" data-i="book">玩法指南</button><button id="sound" aria-label="声音" title="切换声音"></button><button id="expand" aria-label="全屏" title="全屏" data-i="expand"></button></nav>
+</header>
+<main id="front">
+ <section id="home">
+  <div class="logo"><h1>伪鹿</h1><div class="subtitle"><i></i>昼藏夜猎<i></i></div></div>
+  <div class="stack">
+   <button class="action primary" data-i="plus" id="host">创建房间</button>
+   <button class="action" data-i="users" id="join">加入房间</button>
+   <button class="action" data-i="leaf" id="practice">单人练习</button>
+  </div>
+ </section>
+ <section id="form" class="panel" hidden>
+  <small id="formLabel"></small><h2 id="formHead"></h2>
+  <label>你的昵称<input id="nickname" maxlength="12" autocomplete="off" placeholder="输入昵称"></label>
+  <label id="codeLabel">可加入的房间<select id="pin"><option value="">正在寻找房主…</option></select></label>
+  <div id="opts"></div>
+  <div class="row"><button class="back" data-i="back" id="cancel">返回</button><button class="primary" id="submit"></button></div>
+ </section>
+ <section id="room" class="panel" hidden>
+  <small>局域网大厅　/　<span id="round"></span></small>
+  <div id="invite"><div><div class="sub">房主</div><strong id="code"></strong><div id="url"></div></div><canvas id="qr"></canvas></div>
+  <div class="row"><button id="copy" data-i="link">复制邀请链接</button><select aria-label="局域网地址" id="ip"></select></div>
+  <h3>林中伙伴 <span id="n"></span></h3><div id="people"></div>
+  <div class="line" id="config"></div>
+  <div class="row"><button class="back" id="exit" data-i="back">退出</button><button id="go" class="primary">开始对局</button></div>
+ </section>
+</main>
+<footer><div><b id="dot"></b><span id="connection">正在连接</span></div><span>V 1.1.4</span></footer>
+<div id="hud" hidden>
+ <div id="phase"><span id="period"></span><strong id="timer"></strong><span id="remain"></span></div>
+ <div id="spiritBar"><span id="barTitle">猎人理智</span><progress id="focus" aria-labelledby="barTitle" value="100" max="100"></progress></div>
+ <div id="awaken" hidden></div>
+ <button id="pause" data-i="menu" aria-label="菜单"></button>
+ <div id="reticle"><i id="impact"></i></div><div id="meter" hidden><i id="power"></i></div>
+ <div id="guide"></div><div id="intro"></div>
+ <div id="stats"><div id="role"></div><div id="foodBar">饱腹 <progress id="food" max="100"></progress></div><div>体力 <progress id="energy" max="100"></progress></div></div>
+ <div id="keys"></div><div id="tips"></div>
+ <div id="touch"><div id="look"></div><div id="move"><div></div></div>
+ <button id="leap">跳跃</button><button id="call">火箭喷射</button><button id="act"></button></div>
+</div>
+<div id="flash"></div>
+<dialog id="modal" class="panel">
+ <article id="rules">
+  <small>FIELD GUIDE</small><h2>玩法指南</h2>
+  <h3>白昼 · 识破伪装</h3>
+  <p>猎人按住左键或 F 蓄力，松开发射光箭，右键聚焦。手机上按住蓄力键滑动转向，松手发射。松手时以中央准星为准，蓄力使范围从 26 米增加到 58 米。命中全部伪鹿获胜。理智随时间下降，野鹿与伪鹿均一箭倒下，误杀野鹿会损失理智，击杀伪鹿可恢复部分理智。时间或理智耗尽时入夜。</p>
+  <p>野鹿只会慢走和低头吃草。只有伪鹿会吃掉浆果并发出咀嚼声。转头听方向，声音越轻、越闷，距离越远。观察刚刚失去果实的灌木，留意腹鸣和喷射痕迹。</p>
+  <p>伪鹿混入鹿群。靠近红色浆果停下按一次 E 立即吃饱，空地按住 E 可以假装低头。留意猎人的脚步声。走得越近，声音越清楚。饱腹归零后 10 秒内要吃到浆果，否则会饿死。附近的人能听见腹鸣，按 Q 火箭喷射会发出明显的声音。</p>
+  <h3>夜幕 · 向灯塔奔跑</h3>
+  <p>幸存的伪鹿化为双足林灵，野鹿保持原形，猎人有 3 秒保护期。林灵按 Q 冲刺，按住左键或 F，靠近猎人后自动转身挥爪，命中一次即可击杀猎人，鹿群获胜。猎人抵达灯塔或存活 35 秒即获胜。</p>
+  <p>WASD 移动，空格跳跃。移动鼠标即可转向，点击画面可锁定鼠标。无法锁定时，靠近画面边缘可持续转向。按 P 打开菜单。手机横屏，左侧摇杆移动，右侧滑动转向。</p>
+ </article>
+ <article id="pausePage"><small>FALSE STAG</small><h2>对局菜单</h2><p>联机对局仍在继续。</p></article>
+ <article id="result"><small id="verdict"></small><h2 id="winner"></h2><p id="reason"></p><div id="scores"></div></article>
+ <div id="preferences"><label>画质<select id="quality"><option value="auto">自动 · 优先流畅</option><option value="full">高画质 · 实时阴影</option><option value="low">流畅 · 轻量渲染</option></select></label>
+ <label>转向灵敏度<input id="sens" type="range" min="0.4" max="2" value="1" step="0.1"></label></div>
+ <div class="row"><button id="quit" class="back">退出房间</button><button id="lobby">返回大厅</button><button id="okay" class="primary">知道了</button></div>
+</dialog>
+<div id="network" role="status" hidden>连接中断，正在返回房间…</div>
+<div id="toast" hidden></div>
+<script src="qr.js"></script>
+<script type="module" src="game.mjs"></script>
+</body></html>
