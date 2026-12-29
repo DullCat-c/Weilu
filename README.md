@@ -1,12 +1,16 @@
 # 伪鹿 · False Stag 2.8.0 Windows 版
 
-[下载 Windows 64 位完整版](https://github.com/DullCat-c/Weilu/releases/latest/download/Weilu-Win64.zip) · [版本记录与校验文件](https://github.com/DullCat-c/Weilu/releases) · [联机步骤](#同网组队)
+[下载 Windows 64 位完整版](https://github.com/DullCat-c/Weilu/releases/latest/download/Weilu-Win64.zip) · [备用下载](https://github.com/DullCat-c/Weilu/archive/refs/heads/windows.zip) · [版本记录与校验文件](https://github.com/DullCat-c/Weilu/releases) · [联机步骤](#同网组队)
 
-白天，猎人凭咀嚼声、脚步与浆果的变化找出混在鹿群里的玩家。入夜，幸存的伪鹿化为林灵，猎人必须逃到灯塔或撑到天亮。支持 1 人练习和 2 至 10 人局域网联机。
+白天，猎人凭咀嚼声、喷射声与浆果的变化找出混在鹿群里的玩家。入夜，幸存的伪鹿化为林灵，猎人必须逃到灯塔或撑到天亮。支持 1 人练习和 2 至 10 人局域网联机。
 
 **直接玩**　解压整个 Windows 压缩包，保留同目录的 伪鹿_Data、MonoBleedingEdge 和 DLL，双击 伪鹿.exe。游戏本身无需安装编辑器。单人练习可选择猎人或伪鹿，伪鹿数量用减号和加号调节，默认 3 只。
 
-桌面端包含受击喷血、地面血迹、骨面怪物和恐怖音效。白天猎人追踪鹿群，入夜后幸存的伪鹿反过来猎杀猎人。浏览器端沿用原有轻量模型，写实化画面和血迹效果用于 Windows 版。
+**附件下载失败时**　选择上方「备用下载」，解压后打开 `Weilu-windows` 文件夹，双击 `伪鹿.exe`。备用包由 GitHub 重新压缩，内容与正式包一致，压缩包本身的哈希值不同。请勿将绿色 Code 按钮下的源码 ZIP 当成游戏安装包。
+
+![Windows 版实机画面，猎人在红枫密林中观察鹿群](https://raw.githubusercontent.com/DullCat-c/Weilu/main/docs/forest.png)
+
+桌面端包含受击喷血、地面血迹、骨面怪物和恐怖音效。浏览器端采用轻量模型。
 
 本工程使用团结引擎 1.11.3（2022.3.62t20）和内置渲染管线。客户端由 Unity C# 负责渲染、输入和动画。房主启动随包附带的 Node.js 服务，兼容此前的局域网对局协议。单人练习只监听本机。
 
@@ -14,7 +18,7 @@
 
 - 首次游玩或使用 2.7 及更早版本时，请下载上面的完整 ZIP 并解压到可写目录。源码压缩包用于开发，游戏本体位于 Releases 的 Weilu-Win64.zip。
 - 从 2.8.0 开始，桌面版每次启动会在后台检查公开的 GitHub 版本清单。主菜单右上角显示检查结果。发现新版时点击「升级至…」，再点「更新并重启」。网页玩家刷新房主页面即可。
-- 更新程序只访问本仓库的 GitHub 发布文件及备用分支，校验 RSA 签名、版本、大小及 SHA-256。确认后下载完整 ZIP 并解压验证，完成前可继续使用原版。切换时保留旧文件在游戏目录下的 `Weilu-backup-*`，替换失败会尝试恢复。请勿删除游戏旁的 VERSION、Weilu.Update.exe 和说明文件。
+- 更新程序只访问本仓库的 GitHub 发布文件及备用分支，校验 RSA 签名、版本、大小及 SHA-256。确认后下载完整 ZIP 并解压验证，下载未完成时原游戏文件保持不变。切换时保留旧文件在游戏目录下的 `Weilu-backup-*`，替换失败会尝试恢复。请勿删除游戏旁的 VERSION、Weilu.Update.exe 和说明文件。
 - 网络不可用时仍可正常启动游戏。可以在主菜单重新检查，或下载最新版解压到新文件夹。安装目录应留有足够的磁盘空间。
 
 ## 开发者打开与构建
