@@ -44,10 +44,10 @@ jobs:
         run: |
           set -euo pipefail
           git fetch --no-tags origin refs/heads/main:refs/remotes/origin/main
+          unzip -q Weilu-Win64.zip
           if [[ -f source.pack ]]; then
             # The portable ZIP already includes these Git objects. Reuse them to
             # avoid uploading a second copy of the forests and the Node runtime.
-            unzip -q Weilu-Win64.zip 'Weilu/伪鹿_Data/StreamingAssets/*'
             find Weilu/伪鹿_Data/StreamingAssets -type f -print0 | xargs -0 git hash-object -w --no-filters > /dev/null
             git unpack-objects -q < source.pack
           fi
@@ -57,4 +57,25 @@ jobs:
           test "v$(git show "$SOURCE:VERSION" | tr -d '\r\n')" = "$TAG"
           git show "$SOURCE:Tools/release.pub.xml" | cmp - release.pub.xml
           git push origin "$SOURCE:refs/heads/main"
-          gh release create "$TAG" Weilu-Win64.zip update.json SHA256SUMS.txt --target "$SOURCE" --title "伪鹿 $TAG · Windows 64 位" --notes-file notes.md --latest
+          # Provide a GitHub archive for players whose networks cannot load
+          # release attachments. Only files from the verified ZIP are included.
+          export GIT_INDEX_FILE="$RUNNER_TEMP/weilu-windows.index"
+          git read-tree --empty
+          git -c core.autocrlf=false add -f -- Weilu/
+          tree=$(git write-tree --prefix=Weilu/)
+          unset GIT_INDEX_FILE
+          parent=()
+          if git ls-remote --exit-code origin refs/heads/windows >/dev/null; then
+            git fetch --no-tags origin refs/heads/windows:refs/remotes/origin/windows
+            parent=(-p "$(git rev-parse origin/windows)")
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          snapshot=$(git commit-tree "$tree" "${parent[@]}" -m "build(windows): 提供 $TAG 可直接解压运行的备用下载" -m "Source: $SOURCE")
+          git push origin "$snapshot:refs/heads/windows"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            test "$(git ls-remote origin "refs/tags/$TAG" | cut -f1)" = "$SOURCE"
+            gh release edit "$TAG" --notes-file notes.md
+          else
+            gh release create "$TAG" Weilu-Win64.zip update.json SHA256SUMS.txt --target "$SOURCE" --title "伪鹿 $TAG · Windows 64 位" --notes-file notes.md --latest
+          fi
